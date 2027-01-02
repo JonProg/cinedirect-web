@@ -35,7 +35,12 @@ function Actions({ item, type }) {
 			</div>
 			<Status loading={busy} error={error || favorites.error} />
 			{links && (Object.keys(links).length
-				? <ul>{Object.entries(links).map(([name, url]) => <li key={name}><a href={url} target="_blank" rel="noopener noreferrer">Abrir em {name}</a></li>)}</ul>
+				? <ul>{Object.entries(links).map(([name, { url, verified }]) => (
+					<li key={name}>
+						<a href={url} target="_blank" rel="noopener noreferrer">Abrir em {name}</a>
+						{!verified && <span className="muted"> (não verificado)</span>}
+					</li>
+				))}</ul>
 				: <p>Nenhum link respondeu. <Link to="/fontes">Revise suas fontes</Link>.</p>)}
 		</>
 	);
