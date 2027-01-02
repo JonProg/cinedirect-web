@@ -7,6 +7,7 @@ import Title from "./pages/Title";
 import Favorites from "./pages/Favorites";
 import Sources from "./pages/Sources";
 import Auth from "./pages/Auth";
+import Director from "./pages/Director";
 import "./styles.css";
 
 function App() {
@@ -56,6 +57,7 @@ function App() {
 					<Route path="/" element={<Home />} />
 					<Route path="/buscar" element={<Search />} />
 					<Route path="/titulo/:type/:id" element={<Title user={user} />} />
+					<Route path="/diretor/:id" element={<Director />} />
 					<Route path="/favoritos" element={guard(<Favorites />)} />
 					<Route path="/fontes" element={guard(<Sources />)} />
 					<Route path="/entrar" element={user ? <Navigate to="/" replace /> : <Auth onLogin={login} />} />

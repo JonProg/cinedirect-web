@@ -1,4 +1,4 @@
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { useApi } from "../hooks";
 import { Card, Status } from "../ui";
 
@@ -25,17 +25,38 @@ function Results({ params, setParams }) {
 	);
 }
 
+function Directors({ name }) {
+	const { data, ...status } = useApi(`/directors?${new URLSearchParams({ name })}`);
+	return (
+		<>
+			<Status {...status} />
+			{data?.length === 0 && <p>Nenhum diretor encontrado.</p>}
+			<ul className="list">{data?.map((p) => <li key={p.id}><Link to={`/diretor/${p.id}`}>{p.name}</Link></li>)}</ul>
+		</>
+	);
+}
+
 export default function Search() {
 	const [params, setParams] = useSearchParams();
+	const director = params.get("director");
+	function searchDirector(e) {
+		e.preventDefault();
+		const name = new FormData(e.target).get("name").trim();
+		if (name) setParams({ director: name });
+	}
 	return (
 		<section>
 			<h1>Explorar</h1>
+			<form className="actions" onSubmit={searchDirector}>
+				<input name="name" type="search" placeholder="Nome do diretor" aria-label="Nome do diretor" />
+				<button className="button">Buscar diretor</button>
+			</form>
 			<div className="actions">
 				{Object.entries(GENRES).map(([id, name]) => (
 					<button key={id} aria-pressed={params.get("genre") === id} onClick={() => setParams({ genre: id })}>{name}</button>
 				))}
 			</div>
-			{params.get("query") || params.get("genre")
+			{director ? <Directors name={director} /> : params.get("query") || params.get("genre")
 				? <Results params={params} setParams={setParams} />
 				: <p className="muted">Busque pelo nome no topo ou escolha um gênero.</p>}
 		</section>
